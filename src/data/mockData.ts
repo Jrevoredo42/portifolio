@@ -35,8 +35,8 @@ export const projects: Project[] = [
     title: "Valeu boi - Plataforma de Compra de senhas para Eventos de Vaquejada",
     description: "Plataforma que gerencia vendas de senhas para competições nos eventos de vaquejada.",
     longDescription: "O sistema permite que vaqueiros (clientes) comprem senhas para participar de competições de vaquejada, e que administradores gerenciem eventos, categorias e senhas disponíveis.",
-    image: "public/valeu-boi-page.png",
-    technologies: ["React", "Node.js", "Asaas", "Next.js", "Tailwind CSS", "Supabase", "Figma", "GSAP", "Nginx", "Github Actions", "Docker", "CI/CD", "Docker Compose", "Radix"],
+    image: "public/projects/valeu-boi-page.png",
+    technologies: ["React", "Node.js", "Asaas", "Next.js", "Tailwind CSS", "VPS", "Supabase", "Figma", "GSAP", "Nginx", "Github Actions", "Docker", "CI/CD", "Docker Compose", "Radix"],
     category: "fullstack",
     features: [
       "Sistema de autenticação e autorização com NextAuth",
@@ -57,6 +57,27 @@ export const projects: Project[] = [
   },
   {
     id: "2",
+    title: "Portal PE na Arte",
+    description: "plataforma digital que centraliza portifólios profissionais, venda direta de obras, contratação de shows, serviços e acesso a oportunidades de fomento cultural.",
+    longDescription: "O PE na Arte é uma plataforma digital que centraliza portfólios profissionais,venda direta de obras, contratação de shows, serviços e acesso aoportunidades de fomento cultural. A solução oferece aos artistas uma infraestrutura profissional única para geração de renda, negociação segura e ampliação de visibilidade",
+    image: "/projects/pe-na-arte.png",
+    technologies: ["Nest.js", "Supabase", "Next.js", "VPS", "Zod", "CI/CD", "Docker", "Nginx", "Docker compose", "Tailwind CSS", "Figma", "GSAP", "Motion", "Vercel", "Shadcn UI", "Radix", "Authjs"],
+    category: "fullstack",
+    features: [
+      "Interface com design moderna, abstrata e conceitual.",
+      "Desenvolvimento de animações utilizando GSAP e Framer Motion.",
+      "Utilização de hospedagem via VPS em cloud, com nginx, docker e docker compose, integrado a Pipelines de CI/CD",
+      "serviço de backend em Nestjs",
+      "Negociação de obras e serviços dentro da própria plataforma",
+    ],
+    challenges: "",
+    results: "Projeto funcional e rodando em produção, com lançamento executado durante o Rolê Rec'n Play 2026 no Porto Digital, tendo validação de diversos públicos e produtores culturais, que se encontram utilizando a plataforma.",
+    year: 2026,
+
+    demoUrl: "https://penaarte.art"
+  },
+  {
+    id: "3",
     title: "Site para expografia virtual de arte em aquarela",
     description: "Site para exposição virtual de arte em aquarela",
     longDescription: "Este projeto consiste na expografia virtual de obras de arte em aquarela, onde as obras são exibidas em uma interface web interativa e imersivas, trabalhando desgin, responsibilidade, criatividade e interação.",

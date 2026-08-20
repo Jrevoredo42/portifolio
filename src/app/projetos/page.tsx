@@ -11,9 +11,9 @@ import { ExternalLink, Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const projectImages: Record<string, string> = {
-  "1": "/valeu-boi-page.png",
-  "2": "/project-atmosfera.png",
-  "3": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop",
+  "1": "/projects/valeu-boi-page.png",
+  "2": "/projects/pe-na-arte.png",
+  "3": "/projects/project-atmosfera.png",
   "4": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop",
   "5": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop",
   "6": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop",
@@ -101,13 +101,13 @@ export default function ProjetosPage() {
                   <h3 className="text-xl font-mono text-primary mb-2 transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4 leading-relaxed">
+                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4 leading-8">
                     {project.description}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-3 gap-y-6 pt-2 border-t border-border/30">
-                  {project.technologies.slice(0, 3).map((tech) => (
+                  {project.technologies.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
                       className="text-xs text-muted-foreground font-mono"
