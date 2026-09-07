@@ -14,9 +14,7 @@ const projectImages: Record<string, string> = {
   "1": "/projects/valeu-boi-page.png",
   "2": "/projects/pe-na-arte.png",
   "3": "/projects/project-atmosfera.png",
-  "4": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop",
-  "5": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop",
-  "6": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop",
+  "4": "/projects/alves-advocacia.png",
 };
 
 export default function ProjetosPage() {

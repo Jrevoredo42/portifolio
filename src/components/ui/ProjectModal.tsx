@@ -11,9 +11,7 @@ const projectModalImages: Record<string, string> = {
   "1": "/valeu-boi-capa.png",
   "2": "/projects/pe-na-arte-artista.png",
   "3": "/project-atmosfera-modal.png",
-  "4": "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&auto=format&fit=crop",
-  "5": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=800&auto=format&fit=crop",
-  "6": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop",
+  "4": "/projects/alves-advocacia-interno.png",
 };
 
 interface ProjectModalProps {

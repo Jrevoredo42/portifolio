@@ -95,6 +95,24 @@ export const projects: Project[] = [
 
     demoUrl: "https://exposicao-atmosfera.vercel.app/"
   },
+  {
+    id: "4",
+    title: "Alves Advocacia",
+    description: "Site de Escritório de Advocacia",
+    longDescription: "Site responsivo e moderno para escritório de advocacia, com foco em SEO, design, e experiência do usuário.",
+    image: "/projects/alves-advocacia.png",
+    technologies: ["Next.js", "Tailwind CSS", "Figma", "GSAP", "Framer Motion", "Vercel", "Shadcn UI", "Radix"],
+    category: "web",
+    features: [
+      "Interface altamente dinâmica e responsiva, com design moderno e atraente.",
+      "Desenvolvimento de animações utilizando GSAP e Framer Motion.",
+      "Utilização de hospedagem via Vercel",
+    ],
+    challenges: "Estruturação de sistema para escritório de advocacia, que deve transmitir profissionalismo e credibilidade.",
+    results: "Projeto funcional e pensado para experiencia do usuario e do publico alvo, tendo profissionalismo e objetividade.",
+    year: 2026,
+    demoUrl: "https://alves-advocacia-sage.vercel.app/"
+  }
 ];
 
 export const certificates: Certificate[] = [
