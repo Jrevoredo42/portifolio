@@ -35,7 +35,7 @@ export const projects: Project[] = [
     title: "Valeu boi - Plataforma de Compra de senhas para Eventos de Vaquejada",
     description: "Plataforma que gerencia vendas de senhas para competições nos eventos de vaquejada.",
     longDescription: "O sistema permite que vaqueiros (clientes) comprem senhas para participar de competições de vaquejada, e que administradores gerenciem eventos, categorias e senhas disponíveis.",
-    image: "public/projects/valeu-boi-page.png",
+    image: "/projects/valeu-boi-page.png",
     technologies: ["React", "Node.js", "Asaas", "Next.js", "Tailwind CSS", "VPS", "Supabase", "Figma", "GSAP", "Nginx", "Github Actions", "Docker", "CI/CD", "Docker Compose", "Radix"],
     category: "fullstack",
     features: [
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     title: "Site para expografia virtual de arte em aquarela",
     description: "Site para exposição virtual de arte em aquarela",
     longDescription: "Este projeto consiste na expografia virtual de obras de arte em aquarela, onde as obras são exibidas em uma interface web interativa e imersivas, trabalhando desgin, responsibilidade, criatividade e interação.",
-    image: "/project-atmosfera.png",
+    image: "/projects/project-atmosfera.png",
     technologies: ["React", "Node.js", "Next.js", "Tailwind CSS", "Figma", "GSAP", "Framer Motion", "Vercel", "Shadcn UI", "Radix"],
     category: "web",
     features: [
