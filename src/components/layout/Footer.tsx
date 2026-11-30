@@ -10,73 +10,103 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-card/50 border-t border-border/50 py-12 mt-24">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl text-primary font-mono">&lt;/&gt;</span>
-              <span className="text-xl font-mono">João Revoredo</span>
+    <footer className="ed-footer">
+      <div className="ed-container">
+        <div className="ed-footer-grid">
+          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.875rem",
+                  color: "var(--brand-pistachio)",
+                  padding: "0.35rem 0.65rem",
+                  borderRadius: "10px",
+                  border: "1px solid rgba(199, 232, 169, 0.28)",
+                }}
+              >
+                &lt;/&gt;
+              </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 700,
+                  fontSize: "clamp(1.5rem, 2.5vw, 2rem)",
+                  letterSpacing: "-0.025em",
+                  color: "var(--surface-ivory)",
+                }}
+              >
+                João Revoredo
+              </span>
             </div>
-            <p className="text-muted-foreground text-sm">
+            <p
+              style={{
+                color: "rgba(246, 244, 238, 0.74)",
+                fontSize: "0.95rem",
+                maxWidth: "24rem",
+                lineHeight: 1.6,
+              }}
+            >
               Engenheiro de Software Full Stack
               <br />
               Transformando ideias em soluções digitais
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-mono text-primary">Links Rápidos</h3>
-            <ul className="space-y-2 text-sm">
+          <div>
+            <h3 className="ed-footer-heading">Links Rápidos</h3>
+            <ul className="ed-footer-links">
               <li>
-                <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/" className="ed-footer-link">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/sobre" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/sobre" className="ed-footer-link">
                   Sobre Mim
                 </Link>
               </li>
               <li>
-                <Link href="/projetos" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/projetos" className="ed-footer-link">
                   Projetos
                 </Link>
               </li>
               <li>
-                <Link href="/certificados" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link href="/certificados" className="ed-footer-link">
                   Certificados
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-mono text-primary">Conecte-se</h3>
-            <div className="flex gap-4">
+          <div>
+            <h3 className="ed-footer-heading">Conecte-se</h3>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-secondary/50 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
+                  className="ed-icon-btn ed-icon-btn--dark"
                   aria-label={social.label}
+                  title={social.label}
                 >
-                  <social.icon size={20} />
+                  <social.icon size={19} />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border/50 text-center text-sm text-muted-foreground">
+        <div className="ed-footer-bottom">
           <p>© {new Date().getFullYear()} João Revoredo. Todos os direitos reservados.</p>
-          <p className="mt-2 font-mono">
-            Desenvolvido com <span className="text-primary">❤</span> usando Next.js, TypeScript, Tailwind & GSAP
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.8rem" }}>
+            Desenvolvido com{" "}
+            <span style={{ color: "var(--brand-pistachio)" }} aria-hidden="true">
+              ❤
+            </span>{" "}
+            usando Next.js, TypeScript &amp; Design Engineering
           </p>
         </div>
       </div>

@@ -1,20 +1,18 @@
+'use client'
+
 import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
-import { Button } from "./button";
 
 export function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 500) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 500);
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    toggleVisibility();
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
@@ -28,13 +26,14 @@ export function BackToTop() {
   if (!isVisible) return null;
 
   return (
-    <Button
+    <button
+      type="button"
       onClick={scrollToTop}
-      size="icon"
-      className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full shadow-lg shadow-primary/30 animate-bounce"
+      className="ed-back-to-top"
       aria-label="Voltar ao topo"
+      title="Voltar ao topo"
     >
       <ArrowUp size={20} />
-    </Button>
+    </button>
   );
 }

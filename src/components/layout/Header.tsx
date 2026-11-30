@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { Button } from "../ui/button";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 export function Header() {
   const pathname = usePathname();
@@ -25,84 +24,111 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
-
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMobileMenuOpen]);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || isMobileMenuOpen ? "glass-effect shadow-lg py-4" : "bg-transparent py-6"
+      className={`ed-header ${isScrolled ? "ed-header--scrolled" : ""} ${
+        isMobileMenuOpen ? "ed-header--open" : ""
       }`}
     >
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 group"
-          >
-            <img 
-              src="/logo.svg" 
-              alt="Logo" 
-              className="w-12 h-12 lg:w-10 lg:h-10 object-contain"
-            />
-            <span className="text-xl lg:text-2xl font-mono group-hover:text-primary transition-colors">
-              João Revoredo
+      <div className="ed-container">
+        <div className="ed-header-inner">
+          <Link href="/" className="ed-brand">
+            <span className="ed-brand-mark">
+              <img src="/logo.svg" alt="João Revoredo" />
             </span>
+            <span className="ed-brand-name">João Revoredo</span>
           </Link>
 
-          {/* Desktop Menu */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Navegação principal" className="ed-nav-desktop">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-mono text-lg transition-colors relative group ${
-                  isActive(item.href) ? "text-primary" : "text-white hover:text-primary"
-                }`}
+                className={`ed-nav-link ${isActive(item.href) ? "ed-nav-link--active" : ""}`}
               >
                 {item.label}
-                <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
-                    isActive(item.href) ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
               </Link>
             ))}
           </nav>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden text-primary"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          <div className="ed-header-actions">
+            <a
+              href="/curriculo/curriculo-revoredo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ed-btn ed-btn--sm ed-btn--outline"
+            >
+              Currículo
+            </a>
+            <Link href="/#contato" className="ed-btn ed-btn--sm ed-btn--forest">
+              Contato
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="ed-mobile-toggle"
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </Button>
+            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <nav className="md:hidden mt-6 flex flex-col gap-4 pb-4">
+          <nav aria-label="Menu mobile" className="ed-mobile-drawer">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`bg-secondary/50font-mono text-lg transition-colors text-left px-4 py-2 rounded-lg ${
-                  isActive(item.href)
-                    ? "bg-primary/20 text-primary"
-                    : "text-white hover:bg-primary/10 hover:text-primary"
+                className={`ed-mobile-link ${
+                  isActive(item.href) ? "ed-mobile-link--active" : ""
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <ArrowUpRight size={17} />
               </Link>
             ))}
+            <div className="ed-mobile-actions">
+              <a
+                href="/curriculo/curriculo-revoredo.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ed-btn ed-btn--sm ed-btn--outline"
+              >
+                Currículo
+              </a>
+              <Link
+                href="/#contato"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="ed-btn ed-btn--sm ed-btn--forest"
+              >
+                Contato
+              </Link>
+            </div>
           </nav>
         )}
       </div>
