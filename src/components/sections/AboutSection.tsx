@@ -1,70 +1,85 @@
 'use client'
 
-import { useRevealAnimation } from "@/hooks/useAnimation";
-import { SectionTitle } from "@/components/ui/SectionTitle";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { useInViewReveal } from "@/hooks/useAnimation";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export function AboutSection() {
-  const contentRef = useRevealAnimation<HTMLDivElement>();
+  const mediaRef = useInViewReveal<HTMLDivElement>();
+  const cardRef = useInViewReveal<HTMLDivElement>();
+  const metricsRef = useInViewReveal<HTMLDivElement>();
 
   return (
-    <section className="py-24">
-      <div className="text-primary container mx-auto px-4 lg:px-8">
-        <SectionTitle
-          title="Sobre Mim"
-          subtitle="Conheça um pouco mais sobre minha jornada e experiência"
-        />
-
-        <div ref={contentRef} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="relative order-2 lg:order-1 mt-12 lg:mt-0">
-            <div className="relative rounded-2xl overflow-hidden border border-primary/30">
-              <ImageWithFallback
-                src="/eu-apresentando.jpg"
-                alt="Software Engineer"
-                className="w-full h-auto object-cover"
-              />
-            </div>
+    <section className="ed-band ed-band--sage">
+      <div className="ed-container">
+        <div className="ed-about-overlap">
+          <div ref={mediaRef} className="ed-about-media ed-reveal">
+            <ImageWithFallback
+              src="/eu-apresentando.jpg"
+              alt="João Revoredo apresentando solução tecnológica"
+            />
           </div>
 
-          <div className="space-y-6 order-1 lg:order-2 mt-12 lg:mt-0">
-            <h3 className="text-2xl lg:text-3xl font-mono text-primary">
+          <div ref={cardRef} className="ed-about-card ed-reveal">
+            <span className="ed-eyebrow ed-eyebrow--light">Sobre Mim</span>
+            <h2 className="ed-about-card-title">
               Engenheiro de Software Full Stack
-            </h3>
-            <div className="space-y-4 text-foreground">
+            </h2>
+            <p
+              style={{
+                color: "var(--brand-pistachio)",
+                fontSize: "0.95rem",
+                fontWeight: 500,
+              }}
+            >
+              Conheça um pouco mais sobre minha jornada e experiência
+            </p>
+            <div className="ed-about-card-copy">
               <p>
-                Sou um desenvolvedor apaixonado por tecnologia com mais de 5 anos de experiência
-                em desenvolvimento de software. Especializado em criar soluções escaláveis e
-                performáticas usando tecnologias modernas do mercado.
+                Sou um desenvolvedor apaixonado por tecnologia com mais de 5 anos de
+                experiência em desenvolvimento de software. Especializado em criar
+                soluções escaláveis e performáticas usando tecnologias modernas do
+                mercado.
               </p>
               <p>
-                Minha jornada começou com curiosidade sobre como as coisas funcionam, o que me
-                levou a explorar programação, desenvolvimento web, mobile e muito mais. Hoje,
-                trabalho com stacks completas, desde o front-end até o back-end e infraestrutura.
+                Minha jornada começou com curiosidade sobre como as coisas funcionam, o
+                que me levou a explorar programação, desenvolvimento web, mobile e muito
+                mais. Hoje, trabalho com stacks completas, desde o front-end até o
+                back-end e infraestrutura.
               </p>
               <p>
                 Além da programação me desempenho como Pesquisador e produtor Cultural,
                 atuando com inovação tecnológica em projetos culturais.
               </p>
             </div>
-
-            <div className="grid grid-cols-2 gap-4 pt-4">
-              <div className="p-4 rounded-lg bg-card border border-border">
-                <h4 className="text-3xl font-mono text-primary mb-1">5+</h4>
-                <p className="text-sm text-muted-foreground">Anos de Experiência</p>
-              </div>
-              <div className="p-4 rounded-lg bg-card border border-border">
-                <h4 className="text-xl font-bold mb-1">Desenvolvimento ponta-a-ponta</h4>
-                <p className="text-sm text-muted-foreground"> Diversos projetos Concluídos</p>
-              </div>
-              <div className="p-4 rounded-lg bg-card border border-border">
-                <h4 className="text-3xl font-mono text-primary mb-1">15+</h4>
-                <p className="text-sm text-muted-foreground">Certificados</p>
-              </div>
-              <div className="p-4 rounded-lg bg-card border border-border">
-                <h4 className="text-3xl font-mono text-primary mb-1">20+</h4>
-                <p className="text-sm text-muted-foreground">Tecnologias</p>
-              </div>
+            <div style={{ paddingTop: "0.5rem" }}>
+              <Link href="/sobre" className="ed-btn ed-btn--pistachio">
+                <span>Conhecer Minha História</span>
+                <ArrowUpRight size={17} />
+              </Link>
             </div>
+          </div>
+        </div>
+
+        <div ref={metricsRef} className="ed-metrics-strip ed-reveal">
+          <div className="ed-metric-item">
+            <span className="ed-metric-value">5+</span>
+            <span className="ed-metric-label">Anos de Experiência</span>
+          </div>
+          <div className="ed-metric-item">
+            <span className="ed-metric-value ed-metric-value--compact">
+              Desenvolvimento ponta-a-ponta
+            </span>
+            <span className="ed-metric-label">Diversos projetos Concluídos</span>
+          </div>
+          <div className="ed-metric-item">
+            <span className="ed-metric-value">15+</span>
+            <span className="ed-metric-label">Certificados</span>
+          </div>
+          <div className="ed-metric-item">
+            <span className="ed-metric-value">20+</span>
+            <span className="ed-metric-label">Tecnologias</span>
           </div>
         </div>
       </div>

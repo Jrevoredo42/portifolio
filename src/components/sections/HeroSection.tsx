@@ -1,154 +1,125 @@
 'use client'
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowDown, Github, Linkedin, Mail, FileText } from "lucide-react";
-import { Button } from "../ui/button";
-import gsap from "gsap";
+import { ArrowUpRight, Github, Linkedin, Mail, FileText } from "lucide-react";
 
 export function HeroSection() {
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
-
-      tl.fromTo(
-        titleRef.current,
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }
-      )
-        .fromTo(
-          subtitleRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
-          "-=0.4"
-        )
-        .fromTo(
-          ctaRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
-          "-=0.3"
-        );
-    });
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" />
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
+    <section className="ed-hero">
+      <div className="ed-container">
+        <div className="ed-hero-stage">
+          <div
+            className="ed-hero-meta ed-hero-fade"
+            style={{ "--delay": "0ms" } as React.CSSProperties}
+          >
+            <span className="ed-hero-meta-item">
+              <span className="ed-hero-dot" aria-hidden="true" />
+              Garanhuns, PE · Brasil
+            </span>
+            <span className="ed-hero-meta-item">Full Stack · DevOps · Cultura</span>
+          </div>
 
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <p className="text-sub-primary font-mono text-lg">Olá, eu sou</p>
+          <div className="ed-hero-grid">
+            <div>
+              <div
+                className="ed-hero-eyebrow ed-hero-fade"
+                style={{ "--delay": "0ms" } as React.CSSProperties}
+              >
+                <span>Olá, eu sou</span>
+                <span aria-hidden="true">·</span>
+                <span className="ed-serif-accent" style={{ fontSize: "0.95rem" }}>
+                  João Revoredo
+                </span>
+              </div>
+
               <h1
-                ref={titleRef}
-                className="text-5xl lg:text-7xl font-bold leading-tight"
+                className="ed-display-h1 ed-hero-title ed-hero-stagger"
+                style={{ "--delay": "0ms" } as React.CSSProperties}
               >
                 Engenheiro de
                 <br />
-                <span className="text-primary">Software</span>
+                <span className="ed-hero-accent">Software</span>
               </h1>
-              <p
-                ref={subtitleRef}
-                className="text-xl lg:text-2xl text-muted-foreground max-w-xl"
-              >
-                Full Stack especializado em criar experiências digitais
-                incríveis e soluções tecnológicas inovadoras.
-              </p>
-            </div>
 
-            <div ref={ctaRef} className="flex flex-wrap gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="group bg-primary"
+              <p
+                className="ed-lead ed-hero-subtitle ed-hero-stagger"
+                style={{ "--delay": "90ms" } as React.CSSProperties}
               >
-                <Link href="/projetos">
-                  Ver Projetos
-                  <ArrowDown className="ml-2 group-hover:translate-y-1 transition-transform" size={20} />
+                Full Stack especializado em criar experiências digitais incríveis e
+                soluções tecnológicas inovadoras.
+              </p>
+
+              <div
+                className="ed-hero-cta-row ed-hero-stagger"
+                style={{ "--delay": "160ms" } as React.CSSProperties}
+              >
+                <Link href="/projetos" className="ed-btn ed-btn--forest">
+                  <span>Ver Projetos</span>
+                  <ArrowUpRight size={18} />
                 </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-              >
-                <Link href="/sobre">
+                <Link href="/sobre" className="ed-btn ed-btn--outline">
                   Sobre Mim
                 </Link>
-              </Button>
+              </div>
+
+              <div
+                className="ed-hero-socials ed-hero-stagger"
+                style={{ "--delay": "210ms" } as React.CSSProperties}
+              >
+                <a
+                  href="https://github.com/Jrevoredo42"
+                  target="_blank"
+                  title="GitHub"
+                  aria-label="GitHub"
+                  rel="noopener noreferrer"
+                  className="ed-icon-btn"
+                >
+                  <Github size={20} />
+                </a>
+                <a
+                  href="https://linkedin.com/in/joao-revoredo"
+                  target="_blank"
+                  title="LinkedIn"
+                  aria-label="LinkedIn"
+                  rel="noopener noreferrer"
+                  className="ed-icon-btn"
+                >
+                  <Linkedin size={20} />
+                </a>
+                <a
+                  href="mailto:devoredo42@gmail.com"
+                  title="Email"
+                  aria-label="Email"
+                  className="ed-icon-btn"
+                >
+                  <Mail size={20} />
+                </a>
+                <a
+                  href="/curriculo/curriculo-revoredo.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Currículo"
+                  aria-label="Currículo em PDF"
+                  className="ed-icon-btn"
+                >
+                  <FileText size={20} />
+                </a>
+              </div>
             </div>
 
-            {/* Social Links */}
-            <div className="flex gap-4 pt-4">
-              <a
-                href="https://github.com/Jrevoredo42"
-                target="_blank"
-                title="GitHub"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-              >
-                <Github size={24} />
-              </a>
-              <a
-                href="https://linkedin.com/in/joao-revoredo"
-                target="_blank"
-                title="LinkedIn"
-                rel="noopener noreferrer"
-                className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-              >
-                <Linkedin size={24} />
-              </a>
-              <a
-                href="mailto:devoredo42@email.com"
-                title="Email"
-                className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-              >
-                <Mail size={24} />
-              </a>
-              <a
-                href="/curriculo/curriculo-revoredo.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Currículo"
-                className="w-12 h-12 rounded-full bg-secondary/50 flex items-center justify-center hover:bg-primary hover:scale-110 transition-all duration-300"
-              >
-                <FileText size={24} />
-              </a>
+            <div className="ed-hero-portrait-wrap">
+              <div className="ed-hero-portrait ed-hero-curtain">
+                <img
+                  src="/revoredo-teste.svg"
+                  alt="João Revoredo — Engenheiro de Software Full Stack"
+                />
+                <div className="ed-hero-caption">
+                  <span className="ed-hero-caption-title">João Revoredo</span>
+                  <span className="ed-hero-caption-meta">5+ anos · Ponta-a-ponta</span>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Image */}
-          <div className="relative h-[300px] lg:h-[400px]">
-            <div className="relative rounded-2xl overflow-hidden border-2 border-primary/30 shadow-2xl shadow-primary/20 h-full w-full">
-              <div className="absolute inset-0 " />
-              <img
-                src="/revoredo-teste.svg"
-                alt="Developer workspace"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/20 rounded-full blur-2xl" />
-            <div className="absolute -top-6 -left-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl" />
-          </div>
-        </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce mt-20">
-        <div className="w-6 h-10 border-2 border-primary rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
         </div>
       </div>
     </section>

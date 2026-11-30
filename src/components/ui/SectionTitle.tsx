@@ -1,31 +1,31 @@
-import { useRevealAnimation } from "@/hooks/useAnimation";
+import { useInViewReveal } from "@/hooks/useAnimation";
 
 interface SectionTitleProps {
   title: string;
   subtitle?: string;
+  eyebrow?: string;
   align?: "left" | "center" | "right";
 }
 
-export function SectionTitle({ title, subtitle, align = "center" }: SectionTitleProps) {
-  const ref = useRevealAnimation<HTMLDivElement>();
-
-  const alignClasses = {
-    left: "text-left items-start",
-    center: "text-center items-center",
-    right: "text-right items-end",
-  };
+export function SectionTitle({
+  title,
+  subtitle,
+  eyebrow,
+  align = "left",
+}: SectionTitleProps) {
+  const ref = useInViewReveal<HTMLDivElement>();
 
   return (
-    <div ref={ref} className={`flex flex-col gap-4 mb-12 ${alignClasses[align]}`}>
-      <div className="flex items-center gap-4">
-        <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent flex-1" />
-        <h2 className="text-3xl lg:text-5xl font-mono gradient-text whitespace-nowrap">
-          {title}
-        </h2>
-        <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent flex-1" />
-      </div>
+    <div
+      ref={ref}
+      className={`ed-section-head ed-reveal ${
+        align === "center" ? "ed-section-head--center" : ""
+      }`}
+    >
+      {eyebrow && <span className="ed-eyebrow">{eyebrow}</span>}
+      <h2 className="ed-display-h2">{title}</h2>
       {subtitle && (
-        <p className="text-muted-foreground text-lg max-w-2xl">
+        <p className="ed-lead" style={{ maxWidth: "38rem" }}>
           {subtitle}
         </p>
       )}
