@@ -1,14 +1,11 @@
 'use client'
 
 import { useState } from "react";
-import { useStaggerAnimation } from "@/hooks/useAnimation";
-import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ProjectModal } from "@/components/ui/ProjectModal";
 import { projects } from "@/data/mockData";
 import { Project } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { ExternalLink, Filter } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Filter } from "lucide-react";
 
 const projectImages: Record<string, string> = {
   "1": "/projects/valeu-boi-page.png",
@@ -17,10 +14,17 @@ const projectImages: Record<string, string> = {
   "4": "/projects/alves-advocacia.png",
 };
 
+const categoryNames: Record<string, string> = {
+  fullstack: "Full Stack",
+  web: "Web",
+  mobile: "Mobile",
+  languages: "Linguagens",
+  design: "Design",
+};
+
 export default function ProjetosPage() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [filter, setFilter] = useState<string>("all");
-  const gridRef = useStaggerAnimation<HTMLDivElement>();
 
   const categories = [
     { label: "Todos", value: "all" },
@@ -29,111 +33,146 @@ export default function ProjetosPage() {
     { label: "Full Stack", value: "fullstack" },
   ];
 
-  const filteredProjects = filter === "all"
-    ? projects
-    : projects.filter(p => p.category === filter);
+  const filteredProjects =
+    filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <div className="w-full pt-32 pb-24">
-      <div className="container mx-auto px-4 lg:px-8">
-        <SectionTitle
-          title="Projetos"
-          subtitle="Alguns dos projetos que desenvolvi ao longo da minha carreira"
-        />
-
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Filter size={20} />
-            <span className="font-mono">Filtrar:</span>
-          </div>
-          {categories.map((category) => (
-            <Button
-              key={category.value}
-              variant={filter === category.value ? "default" : "outline"}
-              onClick={() => setFilter(category.value)}
-              className={filter === category.value ? "" : "border-primary/30 hover:border-primary"}
-            >
-              {category.label}
-            </Button>
-          ))}
+    <div style={{ width: "100%" }}>
+      <section className="ed-page-header">
+        <div className="ed-container">
+          <span className="ed-eyebrow">Acervo ({projects.length})</span>
+          <h1 className="ed-display-h1" style={{ marginTop: "0.55rem" }}>
+            Projetos
+          </h1>
+          <p className="ed-lead" style={{ marginTop: "0.85rem", maxWidth: "40rem" }}>
+            Alguns dos projetos que desenvolvi ao longo da minha carreira
+          </p>
         </div>
+      </section>
 
-        {/* Projects Grid */}
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              className="group flex flex-col rounded-xl overflow-hidden border border-border hover:border-primary/50 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
-              onClick={() => setSelectedProject(project)}
+      <section className="ed-band ed-band--ivory">
+        <div className="ed-container">
+          <div className="ed-filter-bar" role="tablist" aria-label="Filtrar projetos">
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem",
+                fontFamily: "var(--font-mono)",
+                fontSize: "0.8125rem",
+                color: "var(--ink-muted)",
+                marginRight: "0.35rem",
+              }}
             >
-              {/* Project Image */}
-              <div className="relative h-48 overflow-hidden bg-card/80 border-b border-border/50">
+              <Filter size={16} />
+              Filtrar:
+            </span>
+            {categories.map((category) => (
+              <button
+                key={category.value}
+                type="button"
+                role="tab"
+                aria-selected={filter === category.value}
+                onClick={() => setFilter(category.value)}
+                className={`ed-filter-pill ${
+                  filter === category.value ? "ed-filter-pill--active" : ""
+                }`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="ed-projects-editorial-grid">
+            {filteredProjects.map((project) => (
+              <button
+                key={project.id}
+                type="button"
+                className="ed-project-poster"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`Ver detalhes de ${project.title}`}
+              >
                 <ImageWithFallback
-                  src={projectImages[project.id] || projectImages["1"]}
+                  src={projectImages[project.id] || project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="ed-gallery-card-img"
                 />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                <div className="ed-gallery-card-scrim" />
 
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-background/40 backdrop-blur-[2px]">
-                  <div className="flex items-center gap-2 text-primary bg-background/90 border border-primary/30 px-4 py-2 rounded-lg font-mono text-sm shadow-lg shadow-black/50 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
-                    <ExternalLink size={16} />
-                    <span>Ver Detalhes</span>
+                <div className="ed-gallery-card-top">
+                  <span className="ed-card-tag">
+                    {categoryNames[project.category] ?? project.category}
+                  </span>
+                  <span
+                    className="ed-card-tag"
+                    style={{ backgroundColor: "rgba(199, 232, 169, 0.9)", color: "var(--ink-forest)", borderColor: "transparent" }}
+                  >
+                    Ver Detalhes <ArrowUpRight size={13} style={{ marginLeft: "0.25rem" }} />
+                  </span>
+                </div>
+
+                <div className="ed-gallery-card-body">
+                  <span className="ed-gallery-card-year">{project.year}</span>
+                  <h2 className="ed-gallery-card-title">{project.title}</h2>
+                  <p className="ed-gallery-card-desc">{project.description}</p>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "0.4rem",
+                      marginTop: "0.35rem",
+                    }}
+                  >
+                    {project.technologies.slice(0, 5).map((tech) => (
+                      <span
+                        key={tech}
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "0.7rem",
+                          color: "rgba(246, 244, 238, 0.85)",
+                          padding: "0.18rem 0.55rem",
+                          borderRadius: "9999px",
+                          backgroundColor: "rgba(246, 244, 238, 0.12)",
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 5 && (
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "0.7rem",
+                          fontWeight: 600,
+                          color: "var(--brand-pistachio)",
+                          padding: "0.18rem 0.4rem",
+                        }}
+                      >
+                        +{project.technologies.length - 5}
+                      </span>
+                    )}
                   </div>
                 </div>
-              </div>
-
-              {/* Project Info */}
-              <div className="flex-1 p-6 flex flex-col justify-between bg-gradient-to-b from-card/30 to-card/60">
-                <div>
-                  <div className="mb-3">
-                    <span className="inline-block px-3 py-0.5 text-sm uppercase tracking-wider rounded-full bg-primary/10 text-primary border border-primary/20 font-mono">
-                      {project.category}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-mono text-primary mb-2 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-4 leading-8">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 gap-y-6 pt-2 border-t border-border/30">
-                  {project.technologies.slice(0, 5).map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs text-muted-foreground font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <span className="text-xs text-primary font-mono font-bold">
-                      +{project.technologies.length - 3}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg">
-              Nenhum projeto encontrado nesta categoria.
-            </p>
+              </button>
+            ))}
           </div>
-        )}
-      </div>
 
-      {/* Project Modal */}
+          {filteredProjects.length === 0 && (
+            <div
+              style={{
+                textAlign: "center",
+                padding: "4rem 1.5rem",
+                borderRadius: "var(--radius-card)",
+                backgroundColor: "var(--surface-cream)",
+                border: "1px solid var(--line-subtle)",
+              }}
+            >
+              <p className="ed-lead">Nenhum projeto encontrado nesta categoria.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
       <ProjectModal
         project={selectedProject}
         isOpen={!!selectedProject}

@@ -1,13 +1,9 @@
 'use client'
 
-import { useEffect, useRef } from "react";
 import { Award, ExternalLink, Calendar, Building2 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Certificate } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import gsap from "gsap";
 
 interface CertificateModalProps {
   certificate: Certificate | null;
@@ -19,91 +15,125 @@ const categoryLabels: Record<string, string> = {
   tech: "Tecnologia & Programação",
   infra: "Infraestrutura & Redes",
   language: "Inglês como Segunda Língua",
+  frontend: "Desenvolvimento Frontend",
+  backend: "Desenvolvimento Backend",
   other: "Outros Certificados",
 };
 
 export function CertificateModal({ certificate, isOpen, onClose }: CertificateModalProps) {
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen && contentRef.current) {
-      gsap.fromTo(
-        contentRef.current.children,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }
-      );
-    }
-  }, [isOpen]);
-
   if (!certificate) return null;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] p-0 overflow-hidden bg-card border-primary/30">
-        <ScrollArea className="h-full max-h-[90vh]">
-          <div className="p-6 lg:p-8">
-            <DialogHeader className="mb-6">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                      <Award className="text-primary" size={20} />
-                    </div>
-                    <DialogTitle className="text-2xl lg:text-3xl font-mono gradient-text">
-                      {certificate.title}
-                    </DialogTitle>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mt-3">
-                    <div className="flex items-center gap-1">
-                      <Building2 size={16} />
-                      <span>{certificate.organization}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Calendar size={16} />
-                      <span>{certificate.date}</span>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs">
-                      {categoryLabels[certificate.category] || certificate.category}
-                    </span>
-                  </div>
+      <DialogContent className="ed-modal-content max-w-3xl p-0 overflow-hidden">
+        <div className="ed-modal-scroll">
+          <div style={{ padding: "clamp(1.5rem, 3.5vw, 2.5rem)" }}>
+            <DialogHeader style={{ marginBottom: "1.5rem", paddingRight: "2rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
+                <div
+                  style={{
+                    width: "40px",
+                    height: "40px",
+                    borderRadius: "9999px",
+                    backgroundColor: "var(--surface-mint)",
+                    color: "var(--brand-green)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Award size={20} />
                 </div>
+                <span className="ed-mint-chip">
+                  {categoryLabels[certificate.category] || certificate.category}
+                </span>
+              </div>
+
+              <DialogTitle
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(1.45rem, 2.5vw, 2rem)",
+                  lineHeight: 1.15,
+                  letterSpacing: "-0.02em",
+                  fontWeight: 700,
+                  color: "var(--ink-forest)",
+                  textAlign: "left",
+                }}
+              >
+                {certificate.title}
+              </DialogTitle>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: "1rem",
+                  marginTop: "0.75rem",
+                  fontSize: "0.875rem",
+                  color: "var(--ink-muted)",
+                }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                  <Building2 size={15} />
+                  {certificate.organization}
+                </span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                  <Calendar size={15} />
+                  {certificate.date}
+                </span>
               </div>
             </DialogHeader>
 
-            <div ref={contentRef} className="space-y-6">
-              {/* Certificate Image */}
-              <div className="relative rounded-xl overflow-hidden border border-border bg-secondary">
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+              <div
+                style={{
+                  borderRadius: "18px",
+                  overflow: "hidden",
+                  border: "1px solid var(--line-subtle)",
+                  backgroundColor: "var(--surface-cream)",
+                }}
+              >
                 <ImageWithFallback
                   src={certificate.image}
                   alt={certificate.title}
-                  className="w-full h-auto object-contain max-h-[60vh]"
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    maxHeight: "60vh",
+                    objectFit: "contain",
+                  }}
                 />
               </div>
 
-              {/* Description */}
               {certificate.description && (
                 <div>
-                  <h3 className="text-lg font-mono text-primary mb-2">Descrição</h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <h3 className="ed-eyebrow" style={{ marginBottom: "0.5rem" }}>
+                    Descrição
+                  </h3>
+                  <p style={{ color: "var(--ink-body)", lineHeight: 1.7 }}>
                     {certificate.description}
                   </p>
                 </div>
               )}
 
-              {/* Action Button */}
               {certificate.url && (
-                <div className="flex justify-center pt-2">
-                  <Button asChild className="gap-2">
-                    <a href={certificate.url} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink size={18} />
-                      Ver Certificado Original
-                    </a>
-                  </Button>
+                <div style={{ display: "flex", justifyContent: "flex-start" }}>
+                  <a
+                    href={certificate.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ed-btn ed-btn--forest"
+                  >
+                    <ExternalLink size={17} />
+                    <span>Ver Certificado Original</span>
+                  </a>
                 </div>
               )}
             </div>
           </div>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );

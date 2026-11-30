@@ -1,11 +1,9 @@
-import { useEffect, useRef } from "react";
-import { X, Github, ExternalLink, Calendar, Tag } from "lucide-react";
+'use client'
+
+import { Github, ExternalLink, Calendar, Tag } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Project } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import gsap from "gsap";
 
 const projectModalImages: Record<string, string> = {
   "1": "/valeu-boi-capa.png",
@@ -21,112 +19,157 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen && contentRef.current) {
-      gsap.fromTo(
-        contentRef.current.children,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: "power2.out" }
-      );
-    }
-  }, [isOpen]);
-
   if (!project) return null;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] p-0 overflow-hidden bg-card border-primary/30">
-        <ScrollArea className="h-full max-h-[90vh]">
-          <div className="p-6 lg:p-8">
-            <DialogHeader className="mb-6">
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <DialogTitle className="text-3xl font-mono gradient-text">
-                      {project.title}
-                    </DialogTitle>
-                  </div>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-1">
-                      <Calendar size={16} />
-                      <span>{project.year}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Tag size={16} />
-                      <span className="capitalize">{project.category}</span>
-                    </div>
-                  </div>
-                </div>
-
+      <DialogContent className="ed-modal-content max-w-4xl p-0 overflow-hidden">
+        <div className="ed-modal-scroll">
+          <div style={{ padding: "clamp(1.5rem, 3.5vw, 2.5rem)" }}>
+            <DialogHeader style={{ marginBottom: "1.5rem", paddingRight: "2rem" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem", marginBottom: "0.6rem" }}>
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.75rem",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.08em",
+                    padding: "0.28rem 0.7rem",
+                    borderRadius: "var(--radius-pill)",
+                    backgroundColor: "var(--surface-mint)",
+                    color: "var(--brand-green)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <Tag size={13} />
+                  {project.category}
+                </span>
+                <span
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.75rem",
+                    color: "var(--ink-muted)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.35rem",
+                  }}
+                >
+                  <Calendar size={13} />
+                  {project.year}
+                </span>
               </div>
+
+              <DialogTitle
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(1.5rem, 2.8vw, 2.1rem)",
+                  lineHeight: 1.12,
+                  letterSpacing: "-0.025em",
+                  fontWeight: 700,
+                  color: "var(--ink-forest)",
+                  textAlign: "left",
+                }}
+              >
+                {project.title}
+              </DialogTitle>
             </DialogHeader>
 
-            <div ref={contentRef} className="space-y-6">
-              {/* Project Image */}
-              <div className="relative rounded-xl overflow-hidden border border-border">
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
+              <div
+                style={{
+                  borderRadius: "18px",
+                  overflow: "hidden",
+                  border: "1px solid var(--line-subtle)",
+                  backgroundColor: "var(--surface-cream)",
+                }}
+              >
                 <ImageWithFallback
-                  src={projectModalImages[project.id] || "/valeu-boi-capa.png"}
+                  src={projectModalImages[project.id] || project.image}
                   alt={project.title}
-                  className="w-full h-auto object-cover"
+                  style={{ width: "100%", height: "auto", objectFit: "cover" }}
                 />
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap gap-3">
-                {project.demoUrl && (
-                  <Button asChild className="gap-2">
-                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink size={18} />
-                      Ver Projeto
+              {(project.demoUrl || project.githubUrl) && (
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ed-btn ed-btn--forest"
+                    >
+                      <ExternalLink size={17} />
+                      <span>Ver Projeto</span>
                     </a>
-                  </Button>
-                )}
-                {project.githubUrl && (
-                  <Button asChild variant="outline" className="gap-2 border-primary">
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github size={18} />
-                      Código Fonte
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ed-btn ed-btn--outline"
+                    >
+                      <Github size={17} />
+                      <span>Código Fonte</span>
                     </a>
-                  </Button>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
 
-              {/* Description */}
               <div>
-                <h3 className="text-xl font-mono text-primary mb-3">Sobre o Projeto</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="ed-eyebrow" style={{ marginBottom: "0.55rem" }}>
+                  Sobre o Projeto
+                </h3>
+                <p style={{ color: "var(--ink-body)", lineHeight: 1.7 }}>
                   {project.longDescription}
                 </p>
               </div>
 
-              {/* Technologies */}
               <div>
-                <h3 className="text-xl font-mono text-primary mb-3">Tecnologias Utilizadas</h3>
-                <div className="flex flex-wrap gap-2">
+                <h3 className="ed-eyebrow" style={{ marginBottom: "0.75rem" }}>
+                  Tecnologias Utilizadas
+                </h3>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
                   {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-4 py-2 rounded-lg bg-primary/10 text-primary border border-primary/30 font-mono text-sm"
-                    >
+                    <span key={tech} className="ed-mint-chip">
                       {tech}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Features */}
               {project.features && project.features.length > 0 && (
                 <div>
-                  <h3 className="text-xl font-mono text-primary mb-3">Funcionalidades Principais</h3>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <h3 className="ed-eyebrow" style={{ marginBottom: "0.75rem" }}>
+                    Funcionalidades Principais
+                  </h3>
+                  <ul
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                      gap: "0.65rem 1.25rem",
+                      listStyle: "none",
+                      padding: 0,
+                      margin: 0,
+                    }}
+                  >
                     {project.features.map((feature, index) => (
                       <li
                         key={index}
-                        className="flex items-start gap-2 text-muted-foreground"
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: "0.55rem",
+                          color: "var(--ink-body)",
+                          fontSize: "0.9375rem",
+                        }}
                       >
-                        <span className="text-primary mt-1">▹</span>
+                        <span style={{ color: "var(--brand-green)", fontWeight: 700 }}>
+                          ▹
+                        </span>
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -134,28 +177,40 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                 </div>
               )}
 
-              {/* Challenges */}
               {project.challenges && (
-                <div>
-                  <h3 className="text-xl font-mono text-primary mb-3">Desafios & Soluções</h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                <div
+                  style={{
+                    paddingTop: "1rem",
+                    borderTop: "1px solid var(--line-subtle)",
+                  }}
+                >
+                  <h3 className="ed-eyebrow" style={{ marginBottom: "0.55rem" }}>
+                    Desafios &amp; Soluções
+                  </h3>
+                  <p style={{ color: "var(--ink-body)", lineHeight: 1.7 }}>
                     {project.challenges}
                   </p>
                 </div>
               )}
 
-              {/* Results */}
               {project.results && (
-                <div>
-                  <h3 className="text-xl font-mono text-primary mb-3">Resultados</h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                <div
+                  style={{
+                    paddingTop: "1rem",
+                    borderTop: "1px solid var(--line-subtle)",
+                  }}
+                >
+                  <h3 className="ed-eyebrow" style={{ marginBottom: "0.55rem" }}>
+                    Resultados
+                  </h3>
+                  <p style={{ color: "var(--ink-body)", lineHeight: 1.7 }}>
                     {project.results}
                   </p>
                 </div>
               )}
             </div>
           </div>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );
