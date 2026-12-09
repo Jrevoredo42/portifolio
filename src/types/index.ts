@@ -1,4 +1,5 @@
 export interface TechStack {
+  id?: string;
   name: string;
   icon: string;
   category: "frontend" | "backend" | "languages" | "database" | "devops" | "design";
@@ -11,8 +12,9 @@ export interface Project {
   description: string;
   longDescription: string;
   image: string;
+  modalImage?: string;
   technologies: string[];
-  category: "web" | "languages" | "fullstack" | "design";
+  category: "web" | "mobile" | "languages" | "fullstack" | "design";
   demoUrl?: string;
   githubUrl?: string;
   features: string[];
@@ -27,6 +29,7 @@ export interface Certificate {
   organization: string;
   date: string;
   image: string;
+  coverImage?: string;
   category: "infra" | "language" | "other" | "frontend" | "backend";
   url?: string;
   description?: string;
