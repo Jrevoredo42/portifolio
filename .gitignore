@@ -10,3 +10,6 @@ node_modules
 Thumbs.db
 out
 build
+.env
+.env.local
+.env.*.local
