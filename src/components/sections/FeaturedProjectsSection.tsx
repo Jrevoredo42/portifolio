@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects } from "@/data/mockData";
 import { Project } from "@/types";
 import { useInViewReveal } from "@/hooks/useAnimation";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
@@ -12,11 +11,16 @@ import { ProjectModal } from "@/components/ui/ProjectModal";
 const categoryNames: Record<Project["category"], string> = {
   fullstack: "Full Stack",
   web: "Web",
+  mobile: "Mobile",
   languages: "Linguagens",
   design: "Design",
 };
 
-export function FeaturedProjectsSection() {
+export function FeaturedProjectsSection({
+  initialProjects,
+}: {
+  initialProjects: Project[];
+}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const headRef = useInViewReveal<HTMLDivElement>();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -39,12 +43,12 @@ export function FeaturedProjectsSection() {
           className="ed-section-head ed-section-head--split ed-reveal"
         >
           <div>
-            <span className="ed-eyebrow">Curadoria ({projects.length})</span>
+            <span className="ed-eyebrow">Curadoria ({initialProjects.length})</span>
             <h2 className="ed-display-h2" style={{ marginTop: "0.45rem" }}>
               Projetos
             </h2>
             <p className="ed-lead" style={{ marginTop: "0.6rem", maxWidth: "36rem" }}>
-              Alguns dos projetos que desenvolvi ao longo da minha carreira
+              Alguns dos projetos que desenvolvi ao longo da minha carreira, clientes reais e soluções reais
             </p>
           </div>
           <Link href="/projetos" className="ed-btn ed-btn--outline">
@@ -55,7 +59,7 @@ export function FeaturedProjectsSection() {
 
         <div className="ed-gallery-wrap">
           <div ref={trackRef} className="ed-gallery-track">
-            {projects.map((project) => (
+            {initialProjects.map((project) => (
               <button
                 key={project.id}
                 type="button"

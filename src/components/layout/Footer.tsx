@@ -1,7 +1,13 @@
+'use client'
+
 import Link from "next/link";
-import { Github, Linkedin, Mail, Instagram } from "lucide-react";
+import { Github, Linkedin, Mail, Instagram, ShieldCheck, LogOut } from "lucide-react";
+import { signOut, useSession } from "next-auth/react";
 
 export function Footer() {
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.role === "admin";
+
   const socialLinks = [
     { icon: Github, url: "https://github.com/Jrevoredo42", label: "GitHub" },
     { icon: Linkedin, url: "https://linkedin.com/in/joao-revoredo", label: "LinkedIn" },
@@ -95,6 +101,41 @@ export function Footer() {
                   <social.icon size={19} />
                 </a>
               ))}
+            </div>
+
+            <div
+              style={{
+                marginTop: "1.25rem",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "0.6rem",
+              }}
+            >
+              {isAdmin ? (
+                <>
+                  <span className="ed-admin-pill">
+                    <ShieldCheck size={14} />
+                    Admin ativo
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                    className="ed-btn ed-btn--sm ed-btn--outline-dark"
+                  >
+                    <LogOut size={14} />
+                    <span>Sair</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/admin/login"
+                  className="ed-btn ed-btn--sm ed-btn--outline-dark"
+                >
+                  <ShieldCheck size={15} />
+                  <span>Administrador</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>

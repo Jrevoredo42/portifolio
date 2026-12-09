@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin, Mail, FileText } from "lucide-react";
 
-export function HeroSection() {
+export function HeroSection({ portraitUrl }: { portraitUrl: string }) {
   return (
     <section className="ed-hero">
       <div className="ed-container">
@@ -110,7 +110,7 @@ export function HeroSection() {
             <div className="ed-hero-portrait-wrap">
               <div className="ed-hero-portrait ed-hero-curtain">
                 <img
-                  src="/revoredo-teste.svg"
+                  src={portraitUrl}
                   alt="João Revoredo — Engenheiro de Software Full Stack"
                 />
                 <div className="ed-hero-caption">

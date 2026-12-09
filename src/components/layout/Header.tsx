@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-export function Header() {
+export function Header({ logoUrl = "/logo.svg" }: { logoUrl?: string }) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -46,15 +46,14 @@ export function Header() {
 
   return (
     <header
-      className={`ed-header ${isScrolled ? "ed-header--scrolled" : ""} ${
-        isMobileMenuOpen ? "ed-header--open" : ""
-      }`}
+      className={`ed-header ${isScrolled ? "ed-header--scrolled" : ""} ${isMobileMenuOpen ? "ed-header--open" : ""
+        }`}
     >
       <div className="ed-container">
         <div className="ed-header-inner">
           <Link href="/" className="ed-brand">
             <span className="ed-brand-mark">
-              <img src="/logo.svg" alt="João Revoredo" />
+              <img src={logoUrl} alt="João Revoredo" />
             </span>
             <span className="ed-brand-name">João Revoredo</span>
           </Link>
@@ -104,9 +103,8 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`ed-mobile-link ${
-                  isActive(item.href) ? "ed-mobile-link--active" : ""
-                }`}
+                className={`ed-mobile-link ${isActive(item.href) ? "ed-mobile-link--active" : ""
+                  }`}
               >
                 <span>{item.label}</span>
                 <ArrowUpRight size={17} />

@@ -5,13 +5,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Project } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
-const projectModalImages: Record<string, string> = {
-  "1": "/valeu-boi-capa.png",
-  "2": "/projects/pe-na-arte-artista.png",
-  "3": "/project-atmosfera-modal.png",
-  "4": "/projects/alves-advocacia-interno.png",
-};
-
 interface ProjectModalProps {
   project: Project | null;
   isOpen: boolean;
@@ -86,7 +79,7 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                 }}
               >
                 <ImageWithFallback
-                  src={projectModalImages[project.id] || project.image}
+                  src={project.modalImage || project.image}
                   alt={project.title}
                   style={{ width: "100%", height: "auto", objectFit: "cover" }}
                 />

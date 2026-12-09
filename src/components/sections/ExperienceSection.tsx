@@ -1,23 +1,43 @@
 'use client'
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Plus } from "lucide-react";
+import { useSession } from "next-auth/react";
 import { useInViewReveal } from "@/hooks/useAnimation";
-import { experiences } from "@/data/mockData";
+import { WorkExperience } from "@/types";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
+import { AddExperienceModal } from "@/components/admin/AddExperienceModal";
 
-export function ExperienceSection() {
+interface ExperienceSectionProps {
+  initialExperiences: WorkExperience[];
+  spotlightUrl: string;
+}
+
+export function ExperienceSection({
+  initialExperiences,
+  spotlightUrl,
+}: ExperienceSectionProps) {
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.role === "admin";
+
   const spotlightRef = useInViewReveal<HTMLDivElement>();
   const ledgerRef = useInViewReveal<HTMLDivElement>();
+  const [experiences, setExperiences] = useState<WorkExperience[]>(initialExperiences);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  useEffect(() => {
+    setExperiences(initialExperiences);
+  }, [initialExperiences]);
 
   return (
     <>
-      {/* Deep Forest Editorial Spotlight Banner (Frans Hals Image 4 rhythm) */}
+      {/* Deep Forest Editorial Spotlight Banner */}
       <section className="ed-band ed-band--forest">
         <div className="ed-container">
           <div ref={spotlightRef} className="ed-spotlight-banner ed-reveal">
             <ImageWithFallback
-              src="/revoredo-1.jpeg"
+              src={spotlightUrl}
               alt="João Revoredo trabalhando em cafeteria"
               className="ed-spotlight-img"
             />
@@ -53,6 +73,19 @@ export function ExperienceSection() {
                 Minha trajetória profissional e conquistas
               </p>
               <span className="ed-exp-span">2017 — Atual · {experiences.length} marcos</span>
+
+              {isAdmin && (
+                <div style={{ marginTop: "1.25rem" }}>
+                  <button
+                    type="button"
+                    onClick={() => setIsAddModalOpen(true)}
+                    className="ed-btn ed-btn--sm ed-btn--forest"
+                  >
+                    <Plus size={16} />
+                    <span>Adicionar Experiência</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="ed-exp-list">
@@ -108,6 +141,14 @@ export function ExperienceSection() {
           </div>
         </div>
       </section>
+
+      {isAdmin && (
+        <AddExperienceModal
+          isOpen={isAddModalOpen}
+          onClose={() => setIsAddModalOpen(false)}
+          onCreated={(newExp) => setExperiences((prev) => [...prev, newExp])}
+        />
+      )}
     </>
   );
 }

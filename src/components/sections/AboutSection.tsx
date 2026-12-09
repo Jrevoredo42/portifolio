@@ -5,7 +5,17 @@ import { ArrowUpRight } from "lucide-react";
 import { useInViewReveal } from "@/hooks/useAnimation";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
-export function AboutSection() {
+interface AboutSectionProps {
+  imageUrl: string;
+  certificatesCount: number;
+  technologiesCount: number;
+}
+
+export function AboutSection({
+  imageUrl,
+  certificatesCount,
+  technologiesCount,
+}: AboutSectionProps) {
   const mediaRef = useInViewReveal<HTMLDivElement>();
   const cardRef = useInViewReveal<HTMLDivElement>();
   const metricsRef = useInViewReveal<HTMLDivElement>();
@@ -16,7 +26,7 @@ export function AboutSection() {
         <div className="ed-about-overlap">
           <div ref={mediaRef} className="ed-about-media ed-reveal">
             <ImageWithFallback
-              src="/eu-apresentando.jpg"
+              src={imageUrl}
               alt="João Revoredo apresentando solução tecnológica"
             />
           </div>
@@ -74,11 +84,11 @@ export function AboutSection() {
             <span className="ed-metric-label">Diversos projetos Concluídos</span>
           </div>
           <div className="ed-metric-item">
-            <span className="ed-metric-value">15+</span>
+            <span className="ed-metric-value">{certificatesCount}+</span>
             <span className="ed-metric-label">Certificados</span>
           </div>
           <div className="ed-metric-item">
-            <span className="ed-metric-value">20+</span>
+            <span className="ed-metric-value">{technologiesCount}+</span>
             <span className="ed-metric-label">Tecnologias</span>
           </div>
         </div>

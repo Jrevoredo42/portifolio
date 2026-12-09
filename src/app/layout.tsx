@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import '../index.css'
 import '../styles/editorial.css'
 import { ClientLayout } from '@/components/layout/ClientLayout'
+import { auth } from '@/auth'
+import { getSiteAssets } from '@/lib/portfolio-data'
 
 export const metadata: Metadata = {
   title: 'João Revoredo — Engenheiro de Software Full Stack',
@@ -19,11 +21,16 @@ export const viewport: Viewport = {
   themeColor: '#F6F4EE',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const [session, siteAssets] = await Promise.all([
+    auth().catch(() => null),
+    getSiteAssets().catch(() => ({} as Record<string, string>)),
+  ])
+
   return (
     <html lang="pt-BR">
       <head>
@@ -35,7 +42,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ClientLayout>{children}</ClientLayout>
+        <ClientLayout session={session} logoUrl={siteAssets.brand_logo || '/logo.svg'}>
+          {children}
+        </ClientLayout>
       </body>
     </html>
   )
