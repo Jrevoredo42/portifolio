@@ -8,13 +8,23 @@ import { CertificateModal } from "@/components/ui/CertificateModal";
 import { AddCertificateModal } from "@/components/admin/AddCertificateModal";
 import { Certificate } from "@/types";
 
-const categoryLabels = {
+const categoryLabels: Record<Certificate["category"], string> = {
   infra: "Infraestrutura & Redes",
-  language: "Inglês como Segunda Língua",
-  other: "Outros Certificados",
   frontend: "Desenvolvimento Frontend",
   backend: "Desenvolvimento Backend",
+  ai: "AI",
+  language: "Inglês como Segunda Língua",
+  other: "Outros Certificados",
 };
+
+const categoryOrder: Certificate["category"][] = [
+  "infra",
+  "frontend",
+  "backend",
+  "ai",
+  "language",
+  "other",
+];
 
 interface CertificadosClientProps {
   initialCertificates: Certificate[];
@@ -75,6 +85,14 @@ export function CertificadosClient({
     return acc;
   }, {} as Record<string, Certificate[]>);
 
+  const groupedEntries = Object.entries(groupedCertificates).sort(([a], [b]) => {
+    const indexA = categoryOrder.indexOf(a as Certificate["category"]);
+    const indexB = categoryOrder.indexOf(b as Certificate["category"]);
+    const orderA = indexA === -1 ? Number.MAX_SAFE_INTEGER : indexA;
+    const orderB = indexB === -1 ? Number.MAX_SAFE_INTEGER : indexB;
+    return orderA - orderB;
+  });
+
   return (
     <div style={{ width: "100%" }}>
       <section className="ed-page-header">
@@ -120,7 +138,7 @@ export function CertificadosClient({
 
       <section className="ed-band ed-band--ivory">
         <div className="ed-container" style={{ display: "flex", flexDirection: "column", gap: "4rem" }}>
-          {Object.entries(groupedCertificates).map(([category, certs]) => (
+          {groupedEntries.map(([category, certs]) => (
             <div key={category}>
               <div
                 style={{

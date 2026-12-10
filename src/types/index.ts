@@ -30,7 +30,7 @@ export interface Certificate {
   date: string;
   image: string;
   coverImage?: string;
-  category: "infra" | "language" | "other" | "frontend" | "backend";
+  category: "infra" | "language" | "other" | "frontend" | "backend" | "ai";
   url?: string;
   description?: string;
 }

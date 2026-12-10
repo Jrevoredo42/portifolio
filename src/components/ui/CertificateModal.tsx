@@ -17,6 +17,7 @@ const categoryLabels: Record<string, string> = {
   language: "Inglês como Segunda Língua",
   frontend: "Desenvolvimento Frontend",
   backend: "Desenvolvimento Backend",
+  ai: "AI",
   other: "Outros Certificados",
 };
 

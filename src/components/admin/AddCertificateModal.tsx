@@ -184,6 +184,7 @@ export function AddCertificateModal({ isOpen, onClose, onCreated }: AddCertifica
                     <option value="infra">Infraestrutura &amp; Redes</option>
                     <option value="frontend">Desenvolvimento Frontend</option>
                     <option value="backend">Desenvolvimento Backend</option>
+                    <option value="ai">AI</option>
                     <option value="language">Inglês como Segunda Língua</option>
                     <option value="other">Outros Certificados</option>
                   </select>

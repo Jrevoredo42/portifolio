@@ -9,7 +9,7 @@ const certificateSchema = z.object({
   title: z.string().trim().min(2, "O título do certificado é obrigatório."),
   organization: z.string().trim().min(2, "A instituição emissora é obrigatória."),
   date: z.string().trim().min(2, "A data/ano é obrigatória."),
-  category: z.enum(["infra", "language", "other", "frontend", "backend"]),
+  category: z.enum(["infra", "language", "other", "frontend", "backend", "ai"]),
   description: z.string().trim().optional(),
   url: z
     .string()
