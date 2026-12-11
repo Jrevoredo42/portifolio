@@ -43,7 +43,7 @@ export function FeaturedProjectsSection({
           className="ed-section-head ed-section-head--split ed-reveal"
         >
           <div>
-            <span className="ed-eyebrow">Curadoria ({initialProjects.length})</span>
+            <span className="ed-eyebrow">Curadoria</span>
             <h2 className="ed-display-h2" style={{ marginTop: "0.45rem" }}>
               Projetos
             </h2>
